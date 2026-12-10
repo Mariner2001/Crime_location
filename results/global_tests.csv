@@ -1,0 +1,5 @@
+test,statistic,df,p
+sum of squared z (8 df),7.646178677376951,8,0.4687725868567776
+"Chow-type LR, pooled vs location-specific models (9 df)",7.962669366678654,9,0.5379125988417687
+bound for the 8 interactions alone (LR <= Chow LR),7.962669366678654,8,0.43712518522530486
+"location main effect, null deviances",0.11266936667863092,1,0.7371253280579435

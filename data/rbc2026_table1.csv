@@ -1,0 +1,46 @@
+variable,group,known_yes,stranger_yes,total_yes,n_known,n_stranger,pct_known,pct_stranger,pct_total,phi_reported,significance_stars_reported
+Victim is female,all,198,178,376,237,203,83.5,87.7,85.5,0.06,0
+Victim is female,out,71,61,132,83,68,85.5,89.7,87.4,0.06,0
+Victim is female,in,127,117,244,154,135,82.5,86.7,84.4,0.06,0
+Victim lived alone,all,39,46,85,237,203,16.5,22.7,19.3,0.08,0
+Victim lived alone,out,12,15,27,83,68,14.5,22.1,17.9,0.1,0
+Victim lived alone,in,27,31,58,154,135,17.5,23.0,20.1,0.07,0
+Victim has vulnerable background,all,99,56,155,237,203,41.8,27.6,35.2,0.15,2
+Victim has vulnerable background,out,34,20,54,83,68,41.0,29.4,35.8,0.12,0
+Victim has vulnerable background,in,65,36,101,154,135,42.2,26.7,34.9,0.16,2
+Victim targeted,all,93,41,134,237,203,39.2,20.2,30.5,0.21,3
+Victim targeted,out,36,11,47,83,68,43.4,16.2,31.1,0.29,3
+Victim targeted,in,57,30,87,154,135,37.0,22.2,30.1,0.16,2
+Approach victim using a con,all,128,101,229,237,203,54.0,49.8,52.0,0.04,0
+Approach victim using a con,out,53,38,91,83,68,63.9,55.9,60.3,0.08,0
+Approach victim using a con,in,75,63,138,154,135,48.7,46.7,47.8,0.02,0
+Offender brought a weapon,all,63,94,157,237,203,26.6,46.3,35.7,0.21,3
+Offender brought a weapon,out,24,35,59,83,68,28.9,51.5,39.1,0.23,2
+Offender brought a weapon,in,39,59,98,154,135,25.3,43.7,33.9,0.19,2
+Contact/personal weapon,all,111,108,219,237,203,46.8,53.2,49.8,0.06,0
+Contact/personal weapon,out,39,32,71,83,68,47.0,47.1,47.0,0.0,0
+Contact/personal weapon,in,72,76,148,154,135,46.8,56.3,51.2,0.1,0
+Edged weapon,all,71,82,153,237,203,30.0,40.4,34.8,0.11,1
+Edged weapon,out,19,29,48,83,68,22.9,42.6,31.8,0.21,2
+Edged weapon,in,52,53,105,154,135,33.8,39.3,36.3,0.06,0
+Physical restraint was used,all,46,32,78,237,203,19.4,15.8,17.7,0.05,0
+Physical restraint was used,out,21,3,24,83,68,25.3,4.4,15.9,0.28,3
+Physical restraint was used,in,25,29,54,154,135,16.2,21.5,18.7,0.07,0
+Overkill,all,69,28,97,237,203,29.1,13.8,22.0,0.18,3
+Overkill,out,22,12,34,83,68,26.5,17.6,22.5,0.11,0
+Overkill,in,47,16,63,154,135,30.5,11.9,21.8,0.23,3
+Fellatio,all,19,42,61,237,203,8.0,20.7,13.9,0.18,3
+Fellatio,out,5,16,21,83,68,6.0,23.5,13.9,0.25,2
+Fellatio,in,14,26,40,154,135,9.1,19.3,13.8,0.15,1
+Multiple sexual acts,all,91,108,199,237,203,38.4,53.2,45.2,0.15,2
+Multiple sexual acts,out,32,37,69,83,68,38.6,54.4,45.7,0.16,0
+Multiple sexual acts,in,59,71,130,154,135,38.3,52.6,45.0,0.14,1
+Body moved,all,76,43,119,237,203,32.1,21.2,27.0,0.12,2
+Body moved,out,26,17,43,83,68,31.3,25.0,28.5,0.07,0
+Body moved,in,50,26,76,154,135,32.5,19.3,26.3,0.15,1
+Attempt to conceal body,all,77,58,135,237,203,32.5,28.6,30.7,0.04,0
+Attempt to conceal body,out,26,18,44,83,68,31.3,26.5,29.1,0.05,0
+Attempt to conceal body,in,51,40,91,154,135,33.1,29.6,31.5,0.04,0
+Items taken,all,75,107,182,237,203,31.6,52.7,41.4,0.21,3
+Items taken,out,27,28,55,83,68,32.5,41.2,36.4,0.09,0
+Items taken,in,48,79,127,154,135,31.2,58.5,43.9,0.28,3

@@ -1,0 +1,16 @@
+quantity,estimate,lower,upper,x,n
+"share of strangers, outdoor, restraint",0.125,0.04344334046194118,0.3100388144515548,3.0,24.0
+"share of strangers, outdoor, no restraint",0.5118110236220472,0.42581417731590193,0.5971143349893736,65.0,127.0
+"diagnostic likelihood ratio of restraint, outdoor",0.17436974789915968,0.054310308252156866,0.5598349551111047,,
+"share of strangers, indoor, restraint",0.5370370370370371,0.4060535592270908,0.6631009897307583,29.0,54.0
+"share of strangers, indoor, no restraint",0.451063829787234,0.38873963269052486,0.5149621780933769,106.0,235.0
+"diagnostic likelihood ratio of restraint, indoor",1.3232592592592594,0.8168371367551505,2.143652618649532,,
+minimum posterior probability of no location effect (prior 1 in 15),0.1006018934309464,,,,
+minimum posterior probability of no location effect (prior 1 in 2),0.007926292410573568,,,,
+minimum Bayes factor for no location effect (Zelen p),0.007989620478737549,,,,
+"cases for 80% power, ROR = 0.097",318.518113421267,,,,
+"power with 440 cases, ROR = 0.097",0.9087043946236312,,,,
+"cases for 80% power, ROR = 0.250",618.9813658574399,,,,
+"power with 440 cases, ROR = 0.250",0.6561942437981749,,,,
+"cases for 80% power, ROR = 0.500",2158.9195037830304,,,,
+"power with 440 cases, ROR = 0.500",0.24346723118143315,,,,

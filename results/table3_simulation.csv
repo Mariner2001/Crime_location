@@ -1,0 +1,4 @@
+scenario,latent_r,reps_used,failed,P_any_location_specific_by_significance,mean_n_discordant,mean_sig_outdoor,mean_sig_indoor,P_global_LR_reject,P_any_unadjusted_interaction,P_any_Holm_interaction,P_items_interaction,P_items_sig_in_not_out
+H0: common effects,0.0,2000,0,0.9695,2.7685,4.091,5.6485,0.0565,0.342,0.048,0.0505,0.396
+H0: common effects,0.3,2000,0,0.977,2.984,3.801,5.396,0.0785,0.3725,0.0545,0.066,0.419
+"H1: items taken modified (out 0, in 1.05)",0.3,1999,1,0.9959979989994997,3.387193596798399,3.293146573286643,5.51375687843922,0.32216108054027015,0.6878439219609805,0.2706353176588294,0.5392696348174087,0.9229614807403702
