@@ -1,0 +1,51 @@
+ENVÍO A JOURNAL OF FORENSIC PSYCHOLOGY: RESEARCH AND PRACTICE (Taylor & Francis)
+=================================================================================
+
+QUÉ SUBIR AL PORTAL DE ENVÍO
+  Manuscrito (anonimizado) ............ 1_Manuscript_anonymized.docx
+  Página de título (con tus datos) .... 2_Title_page.docx
+  Carta de presentación ............... 3_Cover_letter.docx
+  Figuras (600 dpi) ................... Figure_1.tif, Figure_2.tif
+  Material suplementario .............. S1_Technical_appendix.pdf
+                                        S2_Replication_package.pdf
+                                        S2_Replication_package_anonymized.zip
+
+  Manuscript_anonymized_preview.pdf es solo una vista previa del Word; no se sube.
+
+ANTES DE ENVIAR
+  1. Completa en 2_Title_page.docx y en 3_Cover_letter.docx tu ORCID y tu correo
+     (están marcados entre corchetes). Revisa también la fecha de la carta.
+  2. Comprueba en "Instructions for authors" de la revista (Taylor & Francis no deja leer
+     esa página de forma automática, así que no la he podido verificar):
+       - límite de palabras: el manuscrito tiene 5.347 palabras en total (resumen 150,
+         texto principal 3.559, referencias 641, tablas 745, pies de figura 137);
+       - extensión del resumen: ahora 150 palabras;
+       - número de palabras clave: ahora 5;
+       - estilo de referencias (ahora APA 7) y formatos de figura (ahora TIFF a 600 dpi).
+  3. Uso de IA. Taylor & Francis permite la ayuda de IA si se declara y el autor revisa
+     todo. La declaración ya está en el manuscrito y en la página de título, y afirma que
+     has revisado el texto y vuelto a ejecutar los análisis. Hazlo antes de enviar:
+         (descomprime S2_Replication_package_anonymized.zip)
+         cd replication_package_anonymized
+         pip install -r requirements.txt
+         python code/run_all.py        (unos 30 segundos; regenera todas las tablas y figuras)
+     Ajusta la declaración si tu uso real ha sido distinto.
+  4. Fuente de los datos. El artículo ya no es un comentario al de Rossouw et al. (2026),
+     pero los cita como fuente de los datos (Método, notas de tablas y figuras). Es
+     obligatorio: los datos proceden de su artículo, publicado con licencia CC BY 4.0.
+
+REPOSITORIO
+  Durante la revisión: el paquete anonimizado va como material suplementario (o en OSF
+  con un enlace "view-only" anonimizado).
+  Tras la aceptación: sube Replication_package_signed.zip a Zenodo y sustituye en la
+  declaración de disponibilidad de datos la frase final por el DOI.
+
+OTROS ARCHIVOS DE ESTA CARPETA (para ti, no para el envío)
+  Replication_package_signed.zip ...... versión con tu nombre, para Zenodo
+  S1_source/ .......................... fuente LaTeX del apéndice técnico S1
+
+PLAN B
+  Journal of Investigative Psychology and Offender Profiling (Wiley): encaje temático exacto
+  y normas verificadas (4.000-8.000 palabras con todo incluido, 5-6 palabras clave, doble
+  ciego, declaración de IA en la página de título). El manuscrito ya cumple esos límites.
+  Inconvenientes: 28 % de aceptación y una mediana de 265 días hasta la primera decisión.

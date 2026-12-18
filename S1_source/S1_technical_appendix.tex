@@ -1,0 +1,458 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{threeparttable}
+\usepackage{pdflscape}
+\usepackage[section]{placeins}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{setspace}
+\usepackage[authoryear,round]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xurl}
+
+\setlength{\parskip}{0.35em}
+\setlist{itemsep=0.15em,topsep=0.3em}
+\renewcommand{\arraystretch}{1.12}
+\renewcommand{\thetable}{S\arabic{table}}
+\renewcommand{\thefigure}{S\arabic{figure}}
+\renewcommand{\thesection}{S1.\arabic{section}}
+\renewcommand{\theequation}{S\arabic{equation}}
+\newcommand{\OR}{\mathrm{OR}}
+\newcommand{\Prob}{\Pr}
+\lstset{language=R,basicstyle=\ttfamily\scriptsize,breaklines=true,columns=fullflexible,keepspaces=true,
+        frame=single,framerule=0.3pt,rulecolor=\color{black!35},commentstyle=\color{black!55}\itshape,
+        keywordstyle=\color{blue!45!black},stringstyle=\color{red!45!black},showstringspaces=false,
+        xleftmargin=0.5em,xrightmargin=0.5em}
+\hypersetup{pdftitle={Supplemental Material S1: Technical appendix},pdfauthor={}}
+\makeatletter\let\inputrows\@@input\renewcommand*\l@section{\@dottedtocline{1}{0em}{3.2em}}\makeatother
+
+\begin{document}
+\begin{center}
+{\large\bfseries Supplemental Material S1: Technical Appendix}\\[0.4em]
+{\normalsize for ``Location, Crime-Scene Behavior, and the Probability of a Stranger Offender in Sexual Homicide: Evidence for Investigative Practice''}
+\end{center}
+
+\noindent This appendix documents the data, the statistical methods and the analyses that support the article but are too technical for its main text. Every number is reproduced by the code and data in Supplemental Material~S2. Section numbers refer to this appendix; tables and figures are numbered S1, S2, \dots
+
+\tableofcontents
+
+% =====================================================================================
+\section{Data}\label{sec:data}
+The analyses use the aggregate numbers published by \citet{rbc2026} in an open-access article (CC~BY~4.0): the cross-tabulation of 15 binary features by offender type within each crime location (their Table~1), and the coefficients, standard errors and omnibus chi-square statistics of three logistic regression models with eight predictors, fitted to all cases, to outdoor cases and to indoor cases (their Table~2). The sample comprises 440 solved sexual homicides of victims aged 16--65 years not involved in the sex trade, drawn from the Sexual Homicide International Database (SHIeID; 762 cases from France and Canada, 1948--2017). The offender was a stranger in 203 cases and known to the victim in 237; 289 homicides occurred indoors and 151 outdoors. Table~\ref{tab:counts} gives the counts. In the transcription, the stranger and known counts add up to the printed totals and the outdoor and indoor counts add up to the all-cases counts for every feature.
+
+\begin{table}[htbp]
+\centering
+\caption{Number of cases with each feature, by offender type and crime location (transcribed from Table~1 of \citealp{rbc2026}).}\label{tab:counts}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Outdoor ($n=151$)} & \multicolumn{2}{c}{Indoor ($n=289$)} \\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Feature & Stranger ($n=68$) & Known ($n=83$) & Stranger ($n=135$) & Known ($n=154$) \\
+\midrule
+Victim is female & 61 & 71 & 117 & 127 \\
+Victim lived alone & 15 & 12 & 31 & 27 \\
+Victim has a vulnerable background & 20 & 34 & 36 & 65 \\
+Victim was targeted & 11 & 36 & 30 & 57 \\
+Approach by deception (con) & 38 & 53 & 63 & 75 \\
+Offender brought a weapon & 35 & 24 & 59 & 39 \\
+Contact or personal weapon & 32 & 39 & 76 & 72 \\
+Edged weapon & 29 & 19 & 53 & 52 \\
+Physical restraint & 3 & 21 & 29 & 25 \\
+Overkill & 12 & 22 & 16 & 47 \\
+Fellatio & 16 & 5 & 26 & 14 \\
+Multiple sexual acts & 37 & 32 & 71 & 59 \\
+Body moved & 17 & 26 & 26 & 50 \\
+Attempt to conceal the body & 18 & 26 & 40 & 51 \\
+Items taken & 28 & 27 & 79 & 48 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% =====================================================================================
+\section{Copulas for binary data and the invariance hypothesis}\label{sec:copulas}
+Let $Y\in\{0,1\}$ indicate a stranger offender and $X\in\{0,1\}$ a feature, with $p=\Prob(Y=1)$ and $q=\Prob(X=1)$. By Sklar's theorem there is a copula $C$ with $\Prob(Y\le y,X\le x)=C\{F_Y(y),F_X(x)\}$, but for discrete margins $C$ is unique only on $\mathrm{Ran}\,F_Y\times\mathrm{Ran}\,F_X=\{0,1-p,1\}\times\{0,1-q,1\}$ \citep{sklar1959,genest2007}. All the dependence in a $2\times2$ table is therefore carried by one number,
+\begin{equation}\label{eq:pi00}
+\pi_{00}=\Prob(Y=0,X=0)=C(1-p,\,1-q),
+\end{equation}
+and the other cells follow by subtraction. Three consequences follow.
+\begin{enumerate}[label=(\roman*)]
+\item Any one-parameter \emph{comprehensive} family, one that spans the Fr\'echet--Hoeffding bounds (Gaussian, Frank, Plackett), reproduces any $2\times2$ table exactly once the two margins are fixed. A single table cannot discriminate between families, and notions such as tail dependence have no empirical content at this level \citep{genest2007,trivedi2017,faugeras2017}.
+\item For the Plackett copula \citep{plackett1965},
+\[
+C_\theta(u,v)=\frac{1+(\theta-1)(u+v)-\sqrt{\{1+(\theta-1)(u+v)\}^2-4\theta(\theta-1)uv}}{2(\theta-1)},
+\]
+which satisfies $C(1-u-v+C)/\{(u-C)(v-C)\}=\theta$ identically, the parameter \emph{equals} the odds ratio of the induced table at any thresholds. The maximum-likelihood estimate of $\theta$ is the sample odds ratio; in our computations the two agree to $5\times10^{-13}$.
+\item For the Gaussian copula, $\rho$ is the tetrachoric correlation \citep{pearson1900,olsson1979}: the correlation of two latent normal variables thresholded at $\Phi^{-1}(1-p)$ and $\Phi^{-1}(1-q)$.
+\end{enumerate}
+At the level of a single table, then, a copula parameter re-expresses the odds ratio. What the copula view adds is a precise statement of the hypothesis of interest and measures of association that, unlike the phi coefficient, do not depend on the margins (Section~\ref{sec:phi}).
+
+\paragraph{The invariance hypothesis.} For feature $X_j$ and location $L\in\{\mathrm{in},\mathrm{out}\}$, let $C_{j\mid L}$ be the copula of $(Y,X_j)$ given $L$. The claim that a feature ``means something different'' indoors and outdoors is the claim that $C_{j\mid\mathrm{out}}\neq C_{j\mid\mathrm{in}}$ while the margins are free to differ. The null hypothesis is the ``simplifying assumption'' of conditional-copula theory \citep{gijbels2011,acar2011,derumigny2017}. With binary variables and the Plackett family, it is exactly homogeneity of the odds ratios across settings, that is, no three-way interaction in the $Y\times X_j\times L$ table: the hypothesis tested by the Breslow--Day test \citep{breslow1980,tarone1985}, by Zelen's exact test \citep{zelen1971} and by the $X_j\times L$ term of a logistic model. For each $X_j$ we fitted, by maximum likelihood, the model with location-specific margins and a common copula parameter and compared it with the model with location-specific parameters (1~df). The Plackett statistic equals the logistic interaction statistic to $3\times10^{-13}$. The Gaussian and Frank versions test the constancy of a different parameter but give practically the same $p$ values (Table~\ref{tab:biv}).
+
+Because the absence of a three-way interaction is symmetric in the three variables, the same test also answers an investigatively natural question: does the dependence between \emph{offender type and location}, the copula of $(Y,L)$, change with the feature? For restraint it does (Section~\ref{sec:restraint}).
+
+% =====================================================================================
+\section{Location-invariance tests for the 15 features}\label{sec:biv}
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Is the association between each feature and a stranger offender the same indoors and outdoors? Tests computed from the counts in Table~\ref{tab:counts}.}\label{tab:biv}
+\footnotesize
+\setlength{\tabcolsep}{3.6pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Odds ratio} & \multicolumn{2}{c}{Tetrachoric $\rho$} & \multicolumn{2}{c}{Homogeneity, $p$} & \multicolumn{3}{c}{Copula invariance LR, $p$} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-10}
+Feature & Out & In & Out & In & BD--Tarone & Zelen & Plackett & Gaussian & Frank \\
+\midrule
+\inputrows tables/tableS2_rows.tex 
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} Odds ratios are for a stranger offender (feature present vs.\ absent). Tetrachoric $\rho$: maximum-likelihood Gaussian-copula parameter. BD--Tarone: Breslow--Day test with Tarone's correction. Zelen: exact conditional test of a common odds ratio. Copula invariance: likelihood-ratio test (1~df) that the copula parameter of (offender type, feature) is the same in both settings, with location-specific margins; the Plackett test is identical to the logistic interaction test. Outdoor $n=151$; indoor $n=289$.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/Figure_S1.pdf}
+\caption{Association between a stranger offender and each feature, by crime location. (a) Gaussian-copula (tetrachoric) correlation with 95\% Wald intervals on the Fisher-$z$ scale, outdoors ($n=151$) and indoors ($n=289$). (b) $p$ value of the likelihood-ratio test that the copula is the same in both settings, under three copula families (markers offset vertically so that all three show); the dashed line marks $p=0.05$. Only physical restraint departs from invariance.}\label{fig:biv}
+\end{figure}
+
+\subsection*{Physical restraint}\label{sec:restraint}
+Only one feature shows evidence that its association with the offender type depends on location: physical restraint. Outdoors, restraint points strongly to a known offender ($\OR=0.14$; $\rho=-0.57$), whereas indoors it is weakly associated with strangers ($\OR=1.41$; $\rho=0.12$). Every test gives $p<0.001$ (Breslow--Day--Tarone $p=0.00035$, Zelen $p=0.00037$, Plackett/logistic $p=0.00018$), and the result survives a Bonferroni or Holm correction for the 15 features (adjusted $p\le0.006$). Restraint was not among the predictors of the published multivariable models, presumably because only three outdoor strangers used restraint; penalized likelihood \citep{firth1993,heinze2002} would allow such a feature to be kept.
+
+The finding should be read as a strong hypothesis rather than an established result: it was not anticipated, it rests on 3 of 68 outdoor strangers against 21 of 83 outdoor known offenders, how restraint is recorded may differ by setting and by offender type, and the published tables do not allow a check for confounding by country or period. A calibration of the $p$ value makes the same point. The minimum Bayes factor for no location effect, $-e\,p\ln p$ \citep{sellke2001}, is 0.008 for the Zelen test, so that if only 1 feature in 15 were expected a priori to depend on location, the posterior probability that restraint does not would still be at least 0.10. \emph{Items taken} comes next ($\OR$ 1.45 outdoors vs.\ 3.12 indoors; $p$ between 0.065 and 0.091 across the five tests). For fellatio ($p=0.27$--$0.36$), offender brought a weapon ($p=0.74$--$0.83$), body moved ($p=0.40$--$0.49$) and overkill ($p=0.20$), the association does not differ significantly between settings.
+
+Read from the side of location, among restrained victims 12.5\% of outdoor offenders (3 of 24; 95\% Wilson interval 4--31\%; \citealp{wilson1927}) and 53.7\% of indoor offenders (29 of 54; 41--66\%) were strangers (tetrachoric $\rho_{YL}=-0.64$). Among victims who were not restrained the figures were 51.2\% (43--60\%) and 45.1\% (39--52\%), with $\rho_{YL}=0.09$. Location by itself says nothing about the offender type (45.0\% of outdoor and 46.7\% of indoor offenders were strangers; likelihood-ratio $\chi^2(1)=0.11$, $p=0.74$), but an outdoor offense with restraint points strongly to a known offender. In the terms used for investigative advice, restraint in an outdoor offense multiplies the odds of a stranger offender by 0.17 (diagnostic likelihood ratio, 95\% CI 0.05--0.56; \citealp{simel1991}), whereas indoors it changes them little (1.32; 0.82--2.14).
+
+% =====================================================================================
+\section{Full estimates for investigative use}\label{sec:practice}
+Table~\ref{tab:practice} extends Table~1 of the article. For each feature it gives the probability of a stranger offender when the feature was present (outdoors, indoors and in all cases) and when it was absent (all cases), with Wilson 95\% intervals, and the diagnostic likelihood ratios of presence (LR$+$) and absence (LR$-$) with log-method 95\% intervals \citep{simel1991}. LR$+=\Prob(X=1\mid Y=1)/\Prob(X=1\mid Y=0)$ and LR$-=\Prob(X=0\mid Y=1)/\Prob(X=0\mid Y=0)$; the posterior odds of a stranger offender are the prior odds multiplied by the likelihood ratio of what was observed.
+
+\begin{landscape}
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Probability (\%) of a stranger offender given each feature, with 95\% confidence intervals, and diagnostic likelihood ratios.}\label{tab:practice}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+ & & \multicolumn{4}{c}{Probability of a stranger offender, \% [95\% CI]} & \multicolumn{2}{c}{All cases} \\
+\cmidrule(lr){3-6}\cmidrule(l){7-8}
+ & Present & \multicolumn{3}{c}{Feature present} & Feature absent & & \\
+\cmidrule(lr){3-5}\cmidrule(lr){6-6}
+Feature & (\% of cases) & Outdoor & Indoor & All cases & All cases & LR$+$ [95\% CI] & LR$-$ [95\% CI] \\
+\midrule
+\multicolumn{8}{@{}l}{Base rate: 45.0 [37, 53] outdoors, 46.7 [41, 53] indoors, 46.1 [41, 51] in all cases} \\
+\inputrows tables/tableS3_rows.tex 
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} Outdoor $n=151$ (68 strangers); indoor $n=289$ (135 strangers). Wilson intervals for probabilities; log-method intervals for likelihood ratios. Physical restraint (bold) is the only feature whose association with the offender type differs between settings (Section~\ref{sec:biv}); for the other features the all-cases figures apply in both settings.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+\end{landscape}
+
+% =====================================================================================
+\section{The published multivariable models}\label{sec:multi}
+\paragraph{Tests of equal coefficients.} Let $\beta_{j,\mathrm{out}}$ and $\beta_{j,\mathrm{in}}$ be the log odds ratios of predictor $j$ in the outdoor and indoor models. Because the two models are fitted to disjoint samples, their estimates are independent, and
+\begin{equation}\label{eq:z}
+z_j=\frac{\hat\beta_{j,\mathrm{out}}-\hat\beta_{j,\mathrm{in}}}{\sqrt{\mathrm{SE}_{j,\mathrm{out}}^2+\mathrm{SE}_{j,\mathrm{in}}^2}}
+\end{equation}
+is the Wald test of the location-by-predictor interaction in a single fully interacted model \citep{paternoster1998}. Finding $\hat\beta_{j,\mathrm{out}}$ ``not significant'' and $\hat\beta_{j,\mathrm{in}}$ ``significant'' does not test this interaction \citep{gelman2006,altman2003}. The outdoor model has about half the cases of the indoor model, so its standard errors are about 40\% larger, and the same effect is less likely to reach significance outdoors. Table~\ref{tab:multi} applies equation~\eqref{eq:z} to the published coefficients. None of the eight differences is significant; the smallest $p$ value is 0.12 (items taken). The ratios of odds ratios (outdoor/indoor) have wide intervals that include 1 in every case; for fellatio the ratio is 1.93 (95\% CI 0.45--8.35). Figure~\ref{fig:multi}a shows the overlap.
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Outdoor versus indoor logistic regression coefficients of the published models: tests of difference and power under a common effect.}\label{tab:multi}
+\footnotesize
+\setlength{\tabcolsep}{2.1pt}
+\begin{tabular}{@{}lccccrcccc@{}}
+\toprule
+ & \multicolumn{2}{c}{$B$ (SE)} & & & & & \multicolumn{2}{c}{Power} & Reported \\
+\cmidrule(lr){2-3}\cmidrule(lr){8-9}
+Predictor & Outdoor & Indoor & ROR [95\% CI] & $z$ & $p$ & $\bar B$ & Out & In & sig.\ out/in \\
+\midrule
+\inputrows tables/tableS4_rows.tex 
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} ROR: ratio of odds ratios, outdoor/indoor, $\exp(B_{\mathrm{out}}-B_{\mathrm{in}})$. $z$ and $p$: test of equal coefficients, equation~\eqref{eq:z}. $\bar B$: inverse-variance weighted average of the two coefficients, the common effect if location does not modify it. Power: probability that the coefficient is significant at $p<0.05$ in each model if its true value were $\bar B$, given the published SEs. Reported sig.: significance at $p<0.05$ as published.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+\paragraph{A global test.} SPSS reports the omnibus model chi-square as $-2\log L_0-(-2\log L)$, and $-2\log L_0$ follows from the outcome margins, so the deviance of each model can be recovered (Section~\ref{sec:deriv}): $503.77$ for the pooled model, and $169.34$ and $326.47$ for the outdoor and indoor models. The stratified models are equivalent to a single model in which the intercept and all eight slopes differ by location. Comparing them with the pooled model gives
+\[
+\mathrm{LR}=503.77-(169.34+326.47)=7.96,\qquad \mathrm{df}=9,\qquad p=0.54 .
+\]
+These 9~df include the location main effect. Adding location to the pooled model can only lower its deviance, so the 8-df test of the interactions alone has $\mathrm{LR}\leq7.96$ and $p\geq0.44$. The sum of the eight squared $z$ statistics in Table~\ref{tab:multi}, which ignores the covariances within each model, gives a similar answer ($Q=7.65$, 8~df, $p=0.47$). Location-specific models do not describe the data better than one model for all cases.
+
+\paragraph{Why fewer predictors are significant outdoors: a design analysis.} Suppose every predictor had the same effect indoors and outdoors, equal to $\bar B$ in Table~\ref{tab:multi}. Given the published standard errors, the probability that each coefficient reaches $p<0.05$ in each model is shown in the power columns of Table~\ref{tab:multi}. The expected number of significant predictors is 3.65 in the outdoor model and 5.33 in the indoor model; the published models had 3 and 6 (Figure~\ref{fig:multi}b). Under common effects the chance of 3 or fewer significant predictors outdoors is 0.45, and of 6 or more indoors 0.46. The expected number of predictors significant in one model but not the other is 3.09, the chance that at least one predictor shows this pattern is 0.98, and the chance of five or more (the number observed) is 0.14. These are not post hoc power calculations for single tests, which add nothing to the $p$ values \citep{hoenig2001}: the effects are fixed at a common value, and the question is how the count of significant predictors behaves when only the sample size differs \citep[cf.][]{gelman2014}. Taking the all-cases coefficients as the common effects gives practically the same figures (3.71 and 5.38 expected significant predictors; 0.13 for five or more discordant ones). The same calculation gives the smallest effect modification the study could reliably detect: with the published standard errors, a two-sided test at 5\% has 80\% power only when the outdoor and indoor odds ratios differ by a factor of 3.8 (items taken) to 8.1 (fellatio).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/Figure_S2.pdf}
+\caption{(a) Adjusted odds ratios for a stranger offender with 95\% Wald intervals from the published outdoor, all-cases and indoor models; the location-specific intervals overlap for every predictor. (b) If each predictor had the same effect in both settings (inverse-variance average of the two estimates), the number of predictors reaching $p<0.05$ would follow the distributions shown (Poisson--binomial, tests treated as independent, published SEs); triangles mark the published counts.}\label{fig:multi}
+\end{figure}
+
+% =====================================================================================
+\section{Simulation of the stratify-and-compare strategy}\label{sec:sim}
+To check these approximations under correlated predictors, we simulated 2,000 data sets per scenario with the published design: 151 outdoor and 289 indoor cases; the eight binary predictors with the location-specific prevalences of Table~\ref{tab:counts}, made dependent through a Gaussian copula with exchangeable latent correlation $r\in\{0,0.3\}$; and the offender type generated from a logistic model with the all-cases coefficients, with intercepts calibrated to the observed proportions of strangers. In scenario H$_1$ the coefficient of \emph{items taken} was set to 0 outdoors and 1.05 indoors, a ratio of odds ratios of 2.86. The seed was 20261203. Results are in Table~\ref{tab:sim}.
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{Simulation of the stratify-and-compare strategy and of formal interaction tests (2,000 replications per scenario; $n_{\mathrm{out}}=151$, $n_{\mathrm{in}}=289$).}\label{tab:sim}
+\footnotesize
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & \multicolumn{2}{c}{H$_0$: common effects} & H$_1$: items taken modified \\
+\cmidrule(lr){2-3}\cmidrule(l){4-4}
+Quantity (proportion of replications unless stated) & $r=0$ & $r=0.3$ & $r=0.3$ \\
+\midrule
+\inputrows tables/tableS5_rows.tex 
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} $r$: latent (Gaussian-copula) correlation among the eight predictors. ``Significant'': Wald $p<0.05$. One H$_1$ replication was discarded because of separation. Under H$_0$ the probability of a ``location-specific'' predictor is a false-positive rate.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+Under exact homogeneity, comparing significance across settings declares at least one ``location-specific'' predictor in 97.0\% ($r=0$) and 97.7\% ($r=0.3$) of samples, about three per sample on average. \emph{Items taken} alone appears significant indoors but not outdoors in about 40\% of samples. The global 8-df interaction test keeps close to its nominal level (5.7\% and 7.9\%; it is slightly liberal at 8.5 events per variable outdoors), and Holm-adjusted per-predictor interaction tests keep the familywise rate at 4.8--5.4\%. Without adjustment, the eight interaction tests produce at least one false positive in 34--37\% of samples. Under H$_1$ the interaction test for items taken has power 0.54, consistent with the design analysis. Comparing significance across settings cannot tell real effect modification from noise, and the formal tests, which can, are underpowered at this sample size.
+
+% =====================================================================================
+\section{How large could location differences be?}\label{sec:tau}
+A non-significant test does not show that effects are equal, so we also bounded the plausible size of effect modification. We treated the eight outdoor--indoor differences in log odds ratios as draws from a normal distribution with mean zero and standard deviation $\tau$, the typical size of a location-specific departure, and estimated $\tau$ by maximum likelihood with a profile-likelihood interval (ignoring the covariances among coefficients within each model). The estimate is $\hat\tau=0$ ($Q=7.65$, 8~df, $p=0.47$), with an upper 95\% limit of 0.80 (0.87 by the $Q$-profile method). The data are therefore compatible with no effect modification and exclude a spread of departures with standard deviation above 0.80 on the log-odds scale. At that limit, a predictor one standard deviation from the center has an odds ratio 2.2 times larger in one setting than in the other, and 95\% of predictors lie within a factor of 4.8. For the 15 bivariate associations $\hat\tau=0.26$ (upper limit 0.73), and without restraint $\hat\tau=0$ (upper limit 0.50, a factor of 1.6). Departures of the size suggested for individual behaviors, such as an odds ratio for fellatio twice as large outdoors, remain possible; large systematic differences across behaviors are not supported.
+
+% =====================================================================================
+\section{The phi coefficient depends on the margins}\label{sec:phi}
+The phi coefficient is often reported as the effect size of a $2\times2$ table. For two binary variables with prevalences $p$ and $q$, $\phi$ is confined to an interval whose limits depend on the margins:
+\[
+\phi_{\max}=\sqrt{\frac{\min(p,q)\,[1-\max(p,q)]}{\max(p,q)\,[1-\min(p,q)]}},\qquad
+\phi_{\min}=-\sqrt{\min\left\{\frac{pq}{(1-p)(1-q)},\,\frac{(1-p)(1-q)}{pq}\right\}}.
+\]
+Table~\ref{tab:phi} shows the consequences. Fellatio ($\phi=0.18$, prevalence 14\%) reaches 42\% of its attainable maximum, whereas items taken ($\phi=0.21$, prevalence 41\%) reaches only 23\% of its own. By $\phi$ the two look alike and items taken ranks higher, while the margin-free measures (odds ratio 2.99 vs.\ 2.41; tetrachoric $\rho$ 0.35 vs.\ 0.33) put fellatio slightly ahead. Copula parameters do not have this problem: the Plackett $\theta$ (the odds ratio) and the tetrachoric $\rho$ can take any value in their range whatever the prevalences, so rare and common features, and settings with different prevalences, are compared on one scale.
+
+\begin{table}[htbp]
+\centering
+\begin{threeparttable}
+\caption{The phi coefficient versus margin-free measures of association with a stranger offender (all cases, $n=440$).}\label{tab:phi}
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Feature & Prevalence & $\phi$ & Bound & $|\phi|/\text{bound}$ & Odds ratio & Tetrachoric $\rho$ [95\% CI] \\
+\midrule
+\inputrows tables/tableS6_rows.tex 
+\bottomrule
+\end{tabular}
+\begin{tablenotes}[flushleft]\footnotesize
+\item \emph{Notes:} $\phi$ is signed (positive: more frequent among strangers). Bound: the largest $|\phi|$ attainable in the observed direction given the margins ($\phi_{\max}$ for positive and $|\phi_{\min}|$ for negative associations; stranger prevalence 0.46). Tetrachoric $\rho$: Gaussian-copula parameter, Wald interval on the Fisher-$z$ scale.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% =====================================================================================
+\section{A joint model of victim and site choice}\label{sec:bicop}
+In the rational choice perspective, offenders choose a victim and a place within one decision process \citep{cornish1986,beauregard2007}. Treating location only as a stratifier discards this structure. A bivariate binary model for $Y$ (stranger) and $L$ (outdoor) given covariates $\mathbf w$ represents it directly:
+\begin{align}
+\Prob(Y=1\mid\mathbf w)&=F(\mathbf w^\top\boldsymbol\beta),\qquad \Prob(L=1\mid\mathbf w)=F(\mathbf w^\top\boldsymbol\alpha),\nonumber\\
+\Prob(Y=0,L=0\mid\mathbf w)&=C_{\theta(\mathbf w)}\{1-F(\mathbf w^\top\boldsymbol\beta),\,1-F(\mathbf w^\top\boldsymbol\alpha)\},\qquad \theta(\mathbf w)=h^{-1}(\mathbf w^\top\boldsymbol\gamma),\label{eq:bicop}
+\end{align}
+where $F$ is a logistic or probit link, $C_\theta$ a copula and $h$ a link for its parameter. The remaining cells follow by subtraction, and the quantity investigators need follows in closed form. Writing $u=1-F(\mathbf w^\top\boldsymbol\beta)$, $v=1-F(\mathbf w^\top\boldsymbol\alpha)$ and $C=C_{\theta(\mathbf w)}(u,v)$,
+\begin{equation}\label{eq:cond}
+\Prob(Y=1\mid L=1,\mathbf w)=\frac{1-u-v+C}{1-v},\qquad \Prob(Y=1\mid L=0,\mathbf w)=\frac{v-C}{v}.
+\end{equation}
+The parameter $\theta$ measures the residual association between victim choice and site choice once $\mathbf w$ is accounted for, and $\boldsymbol\gamma\neq\mathbf 0$ means that this association varies with $\mathbf w$. Location-specific probabilities then come from a single model of all cases rather than from separate models, which matters when the outdoor subsample has 68 strangers. Under the independence copula, \eqref{eq:bicop} reduces to two separate logistic regressions. The model can be fitted by maximum likelihood, for example with the R package \texttt{GJRM} \citep{radice2016,marra2017}; families can be compared by information criteria and Vuong tests \citep{vuong1989}. With binary margins the copula family is identified only through covariate variation and functional form \citep{trivedi2017}, so conclusions should be checked across families, and an exclusion restriction (a variable that affects site choice but not victim choice) strengthens identification \citep{wilde2000,han2017}.
+
+As a check that needs no case-level data, we fitted \eqref{eq:bicop} to the published table for restraint, with $\mathbf w=(1,\text{restraint})$ in all three equations. The test of $\gamma_{\text{restraint}}=0$ gives LR $=14.04$ (Plackett), $14.02$ (Gaussian) and $14.04$ (Frank), all with $p\approx1.8\times10^{-4}$, and \eqref{eq:cond} reproduces the observed conditional proportions (0.125 and 0.537 among restrained victims; 0.512 and 0.451 among the others). With case-level data, the same model with victim characteristics, country, decade and scene features in $\mathbf w$ would give location-specific probabilities without splitting the sample.
+
+\paragraph{Multivariate dependence among features.} A Gaussian copula for the vector $(Y,L,X_1,\dots,X_p)$, the multivariate probit model, is summarized by its matrix of tetrachoric correlations, and a copula Gaussian graphical model shows which features are directly linked to the offender type once the others are accounted for \citep{dobra2011,mohammadi2019}. Such graphs can be estimated separately or jointly by location, and differences in their edges are another way to test location invariance; the framework accommodates mixed variables such as victim age \citep{fan2017}, and discrete vine copulas allow asymmetric pairwise dependence \citep{panagiotelis2012}. With about 440 cases and 17 variables, penalization is needed and results are exploratory.
+
+\paragraph{What copulas cannot do.} Copulas do not create information. They do not remove the selection on solved cases \citep{hernan2004}, measurement that differs by setting, or the small outdoor subsample, and they do not replace the interaction test. Their value here lies in stating the hypothesis precisely, in margin-free measures of association and in joint models of offender decisions that use the whole sample.
+
+\paragraph{What case-level data would add.} (1) One model with location, a pre-specified set of features (including restraint) and location-by-feature interactions, fitted by penalized likelihood \citep{firth1993,heinze2002}, with a joint test of the interactions and a confirmatory test of the restraint hypothesis: with the present mix of settings and margins, about 620 solved cases would give 80\% power to detect a ratio of odds ratios of 0.25, about 320 cases one of 0.10 (close to the 0.097 observed), and about 2,160 cases one of 0.5. (2) The joint model \eqref{eq:bicop}. (3) Continuous variables (ages, distances, time to discovery). (4) Correction for solved-case selection by weighting \citep{hernan2004}. (5) Adjustment for country and decade, and clustering for offenders with more than one victim. (6) Tools restricted to scene-observable features, validated for discrimination, calibration and transport between countries \citep{steyerberg2019}. Code templates are in Supplemental Material~S2 (\texttt{code/R/case\_level\_templates.R}).
+
+% =====================================================================================
+\section{Robustness}\label{sec:robust}
+The analyses use published tables. The bivariate tests are unadjusted; the multivariable comparisons use coefficients and standard errors rounded to two decimals; the global test assumes that the three models were fitted to the same 440 cases, as the published table indicates; and the simulation assumes exchangeable dependence among the predictors. At the extremes of the rounding intervals the smallest attainable $p$ value is 0.11 (items taken) and the sum of squared $z$ statistics is at most 8.10 ($p=0.42$); the design analysis uses the published standard errors, which already reflect the actual correlations among predictors. Logit coefficients estimated in separate models also reflect differences in unobserved heterogeneity between groups \citep{allison1999,mood2010}; with no evidence of differences this does not affect the conclusions, but it would matter for any positive claim.
+
+% =====================================================================================
+\section{Derivations}\label{sec:deriv}
+\paragraph{Deviances from published chi-squares.} For a binary outcome with $n_1$ events among $n$ cases, the intercept-only model has $-2\log L_0=-2\{n_1\log(n_1/n)+(n-n_1)\log(1-n_1/n)\}$. SPSS's omnibus test reports $\chi^2_{\mathrm{model}}=-2\log L_0-(-2\log L)$. Hence $-2\log L_0=607.34$, $207.84$ and $399.39$ (all, outdoor, indoor), and, with the published chi-squares 103.57, 38.50 and 72.92, $-2\log L=503.77$, $169.34$ and $326.47$. The fully location-specific model is the union of the two stratified fits, so its deviance is the sum of theirs, and the Chow-type statistic is $503.77-495.81=7.96$ on $18-9=9$ df. The difference between the pooled and summed null deviances, $0.11$, is the likelihood-ratio statistic for location alone.
+
+\paragraph{Plackett parameter and the odds ratio.} With $u=\Prob(Y=0)$, $v=\Prob(X=0)$ and $C=C_\theta(u,v)$, the induced table has cells $C$, $u-C$, $v-C$ and $1-u-v+C$. The Plackett copula solves $C(1-u-v+C)=\theta(u-C)(v-C)$ for every $(u,v)$, so the cross-product ratio of the table equals $\theta$. A Plackett model with location-specific margins and a common $\theta$ is therefore the log-linear model $[YX][YL][XL]$ of no three-way interaction, and its likelihood-ratio test against the saturated model is the logistic $X\times L$ interaction test.
+
+\paragraph{Design analysis.} With common effect $\bar B$ and model-specific standard error $s$, the power of the two-sided 5\% Wald test is $\Phi(|\bar B|/s-1.96)+\Phi(-|\bar B|/s-1.96)$. The number of significant predictors is a sum of Bernoulli variables with these probabilities, so its distribution is Poisson--binomial (assuming independent tests). The smallest detectable ratio of odds ratios at 80\% power is $\exp\{(1.96+0.84)\,\mathrm{SE}_{\mathrm{diff}}\}$.
+
+\paragraph{Likelihood ratios and their intervals.} For a feature present in $a$ of $n_1$ stranger cases and $b$ of $n_0$ known-offender cases, $\mathrm{LR}+=(a/n_1)/(b/n_0)$ with $\mathrm{SE}(\log\mathrm{LR}+)=\sqrt{1/a-1/n_1+1/b-1/n_0}$, and analogously for $\mathrm{LR}-$ with the complementary counts \citep{simel1991}.
+
+% =====================================================================================
+\section{R code for the bivariate copula regression}\label{sec:code}
+The code below implements model~\eqref{eq:bicop} with Gaussian, Frank or Plackett copulas and reproduces the statistics of Section~\ref{sec:bicop} (R~4.5 with \texttt{mvtnorm}). Applied to synthetic data with known parameters ($n=4000$), it recovered all eight parameters to within 1.5 standard errors. The full scripts, including templates for case-level analyses (\texttt{logistf}, \texttt{GJRM}, \texttt{BDgraph}), are in Supplemental Material~S2.
+
+\begin{lstlisting}
+library(mvtnorm)
+pbvn <- function(h, k, r)               # bivariate normal CDF (TVPACK, accurate in 2D)
+  mapply(function(a, b, rr) pmvnorm(upper = c(a, b), corr = matrix(c(1, rr, rr, 1), 2),
+                                    algorithm = TVPACK(abseps = 1e-12))[1], h, k, r)
+Ccop <- function(u, v, th, family) switch(family,
+  gauss    = pbvn(qnorm(u), qnorm(v), th),
+  frank    = ifelse(abs(th) < 1e-10, u * v,
+                    -log1p(expm1(-th * u) * expm1(-th * v) / expm1(-th)) / th),
+  plackett = { s <- 1 + (th - 1) * (u + v)
+               ifelse(abs(th - 1) < 1e-10, u * v,
+                      (s - sqrt(s^2 - 4 * u * v * th * (th - 1))) / (2 * (th - 1))) })
+th_link <- list(gauss = tanh, frank = identity, plackett = exp)
+
+bicop_binary <- function(f1, f2, f3 = ~ 1, data, family = c("gauss", "frank", "plackett"),
+                         link = "logit") {
+  family <- match.arg(family); Fi <- if (link == "logit") plogis else pnorm
+  y1 <- model.response(model.frame(f1, data)); y2 <- model.response(model.frame(f2, data))
+  X1 <- model.matrix(f1, data); X2 <- model.matrix(f2, data); Z <- model.matrix(f3, data)
+  k1 <- ncol(X1); k2 <- ncol(X2); k3 <- ncol(Z)
+  key <- interaction(as.data.frame(cbind(y1, y2, X1, X2, Z)), drop = TRUE)   # collapse patterns
+  first <- !duplicated(key); w <- as.vector(table(key)[as.character(key[first])])
+  y1 <- y1[first]; y2 <- y2[first]
+  X1 <- X1[first, , drop = FALSE]; X2 <- X2[first, , drop = FALSE]; Z <- Z[first, , drop = FALSE]
+  nll <- function(par) {
+    p1 <- Fi(X1 %*% par[1:k1]); p2 <- Fi(X2 %*% par[k1 + 1:k2])
+    th <- th_link[[family]](Z %*% par[k1 + k2 + 1:k3])
+    c00 <- Ccop(1 - p1, 1 - p2, th, family)
+    pr <- ifelse(y1 == 0 & y2 == 0, c00, ifelse(y1 == 0 & y2 == 1, (1 - p1) - c00,
+          ifelse(y1 == 1 & y2 == 0, (1 - p2) - c00, p1 + p2 - 1 + c00)))
+    if (any(!is.finite(pr)) || any(pr <= 0)) return(1e10)
+    -sum(w * log(pr))
+  }
+  start <- c(coef(glm(f1, binomial(link), data)), coef(glm(f2, binomial(link), data)), rep(0, k3))
+  fit <- optim(start, nll, method = "BFGS", hessian = TRUE,
+               control = list(maxit = 2000, reltol = 1e-12))
+  nm <- c(paste0("eq1:", colnames(X1)), paste0("eq2:", colnames(X2)), paste0("assoc:", colnames(Z)))
+  structure(list(coef = setNames(fit$par, nm), se = setNames(sqrt(diag(solve(fit$hessian))), nm),
+                 logLik = -fit$value, AIC = 2 * fit$value + 2 * length(fit$par),
+                 family = family, link = link, f = list(f1, f2, f3)), class = "bicop_binary")
+}
+## P(y1 = 1 | y2 = l, x): location-specific probability of a stranger implied by the joint model
+cond_prob <- function(fit, newdata, l) {
+  Fi <- if (fit$link == "logit") plogis else pnorm; cf <- fit$coef
+  X1 <- model.matrix(delete.response(terms(fit$f[[1]])), newdata)
+  X2 <- model.matrix(delete.response(terms(fit$f[[2]])), newdata); Z <- model.matrix(fit$f[[3]], newdata)
+  p1 <- Fi(X1 %*% cf[grep("^eq1:", names(cf))]); p2 <- Fi(X2 %*% cf[grep("^eq2:", names(cf))])
+  c00 <- Ccop(1 - p1, 1 - p2, th_link[[fit$family]](Z %*% cf[grep("^assoc:", names(cf))]), fit$family)
+  if (l == 1) (p1 + p2 - 1 + c00) / p2 else ((1 - p2) - c00) / (1 - p2)
+}
+
+## Check on the published restraint table (Table S1)
+cnt <- expand.grid(stranger = 0:1, outdoor = 0:1, restraint = 0:1)
+cnt$n <- c(154 - 25, 135 - 29, 83 - 21, 68 - 3, 25, 29, 21, 3)   # order of expand.grid
+d <- cnt[rep(seq_len(nrow(cnt)), cnt$n), 1:3]
+for (fam in c("plackett", "gauss", "frank")) {
+  m1 <- bicop_binary(stranger ~ restraint, outdoor ~ restraint, ~ restraint, d, fam)
+  m0 <- bicop_binary(stranger ~ restraint, outdoor ~ restraint, ~ 1, d, fam)
+  cat(fam, "LR =", round(2 * (m1$logLik - m0$logLik), 2), "\n")   # 14.04, 14.02, 14.04
+}
+mG <- bicop_binary(stranger ~ restraint, outdoor ~ restraint, ~ restraint, d, "gauss")
+cond_prob(mG, data.frame(restraint = c(0, 1)), l = 1)   # P(stranger | outdoor): 0.512, 0.125
+cond_prob(mG, data.frame(restraint = c(0, 1)), l = 0)   # P(stranger | indoor):  0.451, 0.537
+\end{lstlisting}
+
+% =====================================================================================
+\begin{thebibliography}{99}\small\raggedright
+\setlength{\itemsep}{0.1em}
+
+\bibitem[Acar et~al.(2011)]{acar2011} Acar, E. F., Craiu, R. V., \& Yao, F. (2011). Dependence calibration in conditional copulas: A nonparametric approach. \emph{Biometrics, 67}(2), 445--453. \url{https://doi.org/10.1111/j.1541-0420.2010.01472.x}
+
+\bibitem[Allison(1999)]{allison1999} Allison, P. D. (1999). Comparing logit and probit coefficients across groups. \emph{Sociological Methods \& Research, 28}(2), 186--208. \url{https://doi.org/10.1177/0049124199028002003}
+
+\bibitem[Altman and Bland(2003)]{altman2003} Altman, D. G., \& Bland, J. M. (2003). Interaction revisited: The difference between two estimates. \emph{BMJ, 326}(7382), 219. \url{https://doi.org/10.1136/bmj.326.7382.219}
+
+\bibitem[Beauregard et~al.(2007)]{beauregard2007} Beauregard, E., Proulx, J., Rossmo, K., Leclerc, B., \& Allaire, J.-F. (2007). Script analysis of the hunting process of serial sex offenders. \emph{Criminal Justice and Behavior, 34}(8), 1069--1084. \url{https://doi.org/10.1177/0093854807300851}
+
+\bibitem[Breslow and Day(1980)]{breslow1980} Breslow, N. E., \& Day, N. E. (1980). \emph{Statistical methods in cancer research: Vol.~1. The analysis of case-control studies} (IARC Scientific Publications No.~32). International Agency for Research on Cancer.
+
+\bibitem[Cornish and Clarke(1986)]{cornish1986} Cornish, D. B., \& Clarke, R. V. (Eds.). (1986). \emph{The reasoning criminal: Rational choice perspectives on offending}. Springer. \url{https://doi.org/10.1007/978-1-4613-8625-4}
+
+\bibitem[Derumigny and Fermanian(2017)]{derumigny2017} Derumigny, A., \& Fermanian, J.-D. (2017). About tests of the ``simplifying'' assumption for conditional copulas. \emph{Dependence Modeling, 5}(1), 154--197. \url{https://doi.org/10.1515/demo-2017-0011}
+
+\bibitem[Dobra and Lenkoski(2011)]{dobra2011} Dobra, A., \& Lenkoski, A. (2011). Copula Gaussian graphical models and their application to modeling functional disability data. \emph{The Annals of Applied Statistics, 5}(2A), 969--993. \url{https://doi.org/10.1214/10-AOAS397}
+
+\bibitem[Fan et~al.(2017)]{fan2017} Fan, J., Liu, H., Ning, Y., \& Zou, H. (2017). High dimensional semiparametric latent graphical model for mixed data. \emph{Journal of the Royal Statistical Society: Series B, 79}(2), 405--421. \url{https://doi.org/10.1111/rssb.12168}
+
+\bibitem[Faugeras(2017)]{faugeras2017} Faugeras, O. P. (2017). Inference for copula modeling of discrete data: A cautionary tale and some facts. \emph{Dependence Modeling, 5}(1), 121--132. \url{https://doi.org/10.1515/demo-2017-0008}
+
+\bibitem[Firth(1993)]{firth1993} Firth, D. (1993). Bias reduction of maximum likelihood estimates. \emph{Biometrika, 80}(1), 27--38. \url{https://doi.org/10.1093/biomet/80.1.27}
+
+\bibitem[Gelman and Carlin(2014)]{gelman2014} Gelman, A., \& Carlin, J. (2014). Beyond power calculations: Assessing Type S (sign) and Type M (magnitude) errors. \emph{Perspectives on Psychological Science, 9}(6), 641--651. \url{https://doi.org/10.1177/1745691614551642}
+
+\bibitem[Gelman and Stern(2006)]{gelman2006} Gelman, A., \& Stern, H. (2006). The difference between ``significant'' and ``not significant'' is not itself statistically significant. \emph{The American Statistician, 60}(4), 328--331. \url{https://doi.org/10.1198/000313006X152649}
+
+\bibitem[Genest and Ne\v{s}lehov\'a(2007)]{genest2007} Genest, C., \& Ne\v{s}lehov\'a, J. (2007). A primer on copulas for count data. \emph{ASTIN Bulletin, 37}(2), 475--515. \url{https://doi.org/10.2143/AST.37.2.2024077}
+
+\bibitem[Gijbels et~al.(2011)]{gijbels2011} Gijbels, I., Veraverbeke, N., \& Omelka, M. (2011). Conditional copulas, association measures and their applications. \emph{Computational Statistics \& Data Analysis, 55}(5), 1919--1932. \url{https://doi.org/10.1016/j.csda.2010.11.010}
+
+\bibitem[Han and Vytlacil(2017)]{han2017} Han, S., \& Vytlacil, E. J. (2017). Identification in a generalization of bivariate probit models with dummy endogenous regressors. \emph{Journal of Econometrics, 199}(1), 63--73. \url{https://doi.org/10.1016/j.jeconom.2017.04.001}
+
+\bibitem[Heinze and Schemper(2002)]{heinze2002} Heinze, G., \& Schemper, M. (2002). A solution to the problem of separation in logistic regression. \emph{Statistics in Medicine, 21}(16), 2409--2419. \url{https://doi.org/10.1002/sim.1047}
+
+\bibitem[Hern\'an et~al.(2004)]{hernan2004} Hern\'an, M. A., Hern\'andez-D\'iaz, S., \& Robins, J. M. (2004). A structural approach to selection bias. \emph{Epidemiology, 15}(5), 615--625. \url{https://doi.org/10.1097/01.ede.0000135174.63482.43}
+
+\bibitem[Hoenig and Heisey(2001)]{hoenig2001} Hoenig, J. M., \& Heisey, D. M. (2001). The abuse of power: The pervasive fallacy of power calculations for data analysis. \emph{The American Statistician, 55}(1), 19--24. \url{https://doi.org/10.1198/000313001300339897}
+
+\bibitem[Marra and Radice(2017)]{marra2017} Marra, G., \& Radice, R. (2017). Bivariate copula additive models for location, scale and shape. \emph{Computational Statistics \& Data Analysis, 112}, 99--113. \url{https://doi.org/10.1016/j.csda.2017.03.004}
+
+\bibitem[Mohammadi and Wit(2019)]{mohammadi2019} Mohammadi, R., \& Wit, E. C. (2019). BDgraph: An R package for Bayesian structure learning in graphical models. \emph{Journal of Statistical Software, 89}(3), 1--30. \url{https://doi.org/10.18637/jss.v089.i03}
+
+\bibitem[Mood(2010)]{mood2010} Mood, C. (2010). Logistic regression: Why we cannot do what we think we can do, and what we can do about it. \emph{European Sociological Review, 26}(1), 67--82. \url{https://doi.org/10.1093/esr/jcp006}
+
+\bibitem[Olsson(1979)]{olsson1979} Olsson, U. (1979). Maximum likelihood estimation of the polychoric correlation coefficient. \emph{Psychometrika, 44}(4), 443--460. \url{https://doi.org/10.1007/BF02296207}
+
+\bibitem[Panagiotelis et~al.(2012)]{panagiotelis2012} Panagiotelis, A., Czado, C., \& Joe, H. (2012). Pair copula constructions for multivariate discrete data. \emph{Journal of the American Statistical Association, 107}(499), 1063--1072. \url{https://doi.org/10.1080/01621459.2012.682850}
+
+\bibitem[Paternoster et~al.(1998)]{paternoster1998} Paternoster, R., Brame, R., Mazerolle, P., \& Piquero, A. (1998). Using the correct statistical test for the equality of regression coefficients. \emph{Criminology, 36}(4), 859--866. \url{https://doi.org/10.1111/j.1745-9125.1998.tb01268.x}
+
+\bibitem[Pearson(1900)]{pearson1900} Pearson, K. (1900). Mathematical contributions to the theory of evolution. VII. On the correlation of characters not quantitatively measurable. \emph{Philosophical Transactions of the Royal Society of London, Series A, 195}, 1--47. \url{https://doi.org/10.1098/rsta.1900.0022}
+
+\bibitem[Plackett(1965)]{plackett1965} Plackett, R. L. (1965). A class of bivariate distributions. \emph{Journal of the American Statistical Association, 60}(310), 516--522. \url{https://doi.org/10.1080/01621459.1965.10480807}
+
+\bibitem[Radice et~al.(2016)]{radice2016} Radice, R., Marra, G., \& Wojty\'s, M. (2016). Copula regression spline models for binary outcomes. \emph{Statistics and Computing, 26}(5), 981--995. \url{https://doi.org/10.1007/s11222-015-9581-6}
+
+\bibitem[Rossouw et~al.(2026)]{rbc2026} Rossouw, Z., Beauregard, E., \& Chopin, J. (2026). The stranger you know: Predicting victim--offender relationships in sexual homicides by comparing offender behaviors by crime location. \emph{Journal of Criminal Psychology, 16}(7), 1--19. \url{https://doi.org/10.1108/JCP-11-2025-0118}
+
+\bibitem[Sellke et~al.(2001)]{sellke2001} Sellke, T., Bayarri, M. J., \& Berger, J. O. (2001). Calibration of $p$ values for testing precise null hypotheses. \emph{The American Statistician, 55}(1), 62--71. \url{https://doi.org/10.1198/000313001300339950}
+
+\bibitem[Simel et~al.(1991)]{simel1991} Simel, D. L., Samsa, G. P., \& Matchar, D. B. (1991). Likelihood ratios with confidence: Sample size estimation for diagnostic test studies. \emph{Journal of Clinical Epidemiology, 44}(8), 763--770. \url{https://doi.org/10.1016/0895-4356(91)90128-V}
+
+\bibitem[Sklar(1959)]{sklar1959} Sklar, A. (1959). Fonctions de r\'epartition \`a $n$ dimensions et leurs marges. \emph{Publications de l'Institut de Statistique de l'Universit\'e de Paris, 8}, 229--231.
+
+\bibitem[Steyerberg(2019)]{steyerberg2019} Steyerberg, E. W. (2019). \emph{Clinical prediction models: A practical approach to development, validation, and updating} (2nd ed.). Springer. \url{https://doi.org/10.1007/978-3-030-16399-0}
+
+\bibitem[Tarone(1985)]{tarone1985} Tarone, R. E. (1985). On heterogeneity tests based on efficient scores. \emph{Biometrika, 72}(1), 91--95. \url{https://doi.org/10.2307/2336337}
+
+\bibitem[Trivedi and Zimmer(2017)]{trivedi2017} Trivedi, P., \& Zimmer, D. (2017). A note on identification of bivariate copulas for discrete count data. \emph{Econometrics, 5}(1), 10. \url{https://doi.org/10.3390/econometrics5010010}
+
+\bibitem[Vuong(1989)]{vuong1989} Vuong, Q. H. (1989). Likelihood ratio tests for model selection and non-nested hypotheses. \emph{Econometrica, 57}(2), 307--333. \url{https://doi.org/10.2307/1912557}
+
+\bibitem[Wilde(2000)]{wilde2000} Wilde, J. (2000). Identification of multiple equation probit models with endogenous dummy regressors. \emph{Economics Letters, 69}(3), 309--312. \url{https://doi.org/10.1016/S0165-1765(00)00320-7}
+
+\bibitem[Wilson(1927)]{wilson1927} Wilson, E. B. (1927). Probable inference, the law of succession, and statistical inference. \emph{Journal of the American Statistical Association, 22}(158), 209--212. \url{https://doi.org/10.1080/01621459.1927.10502953}
+
+\bibitem[Zelen(1971)]{zelen1971} Zelen, M. (1971). The analysis of several $2\times2$ contingency tables. \emph{Biometrika, 58}(1), 129--137. \url{https://doi.org/10.2307/2334323}
+
+\end{thebibliography}
+\end{document}
